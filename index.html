@@ -1,0 +1,809 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUMEA｜素肌に、光を纏う。 — スキンケアブランド</title>
+<meta name="description" content="LUMEA（ルメア）は、植物のちからとサイエンスをやわらかく融合させたスキンケアブランド。3つの質問でわかる肌質チェック、肌悩みに寄り添うアイテムラインアップ。">
+<meta property="og:title" content="LUMEA｜素肌に、光を纏う。">
+<meta property="og:description" content="植物のちからとサイエンスを、やわらかく。肌の声に寄り添うスキンケアブランド LUMEA。">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#fbf6f1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='18' fill='%23c57987'/><text x='32' y='44' font-size='30' text-anchor='middle' fill='%23fff' font-family='serif' font-style='italic'>L</text></svg>">
+<style>
+:root{
+  --bg:#fbf6f1; --card:#fffdfb; --ink:#3a2430; --ink2:#6e5660; --muted:#9b8790;
+  --rose:#c57987; --rose-deep:#a5566a; --rose-soft:#f3dcd8; --gold:#c9a45c;
+  --line:rgba(58,36,48,.12); --shadow:0 34px 64px -40px rgba(58,36,48,.4);
+  --serif:"Yu Mincho","Hiragino Mincho ProN","Times New Roman",serif;
+  --sans:"Noto Sans JP","Yu Gothic","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); line-height:1.85; -webkit-font-smoothing:antialiased; overflow-x:hidden}
+img,svg{display:block; max-width:100%}
+a{color:inherit; text-decoration:none}
+button{font-family:inherit; color:inherit; cursor:pointer}
+:focus-visible{outline:3px solid var(--gold); outline-offset:3px; border-radius:8px}
+.wrap{width:min(100% - 44px, 1120px); margin-inline:auto}
+
+/* announce */
+.announce{background:var(--ink); color:#fdf6f4; font-size:11.5px; letter-spacing:.14em; text-align:center; padding:8px 12px}
+.announce b{color:#f1c9ce; font-weight:600}
+
+/* header */
+.head{position:sticky; top:0; z-index:60; transition:background .25s ease, box-shadow .25s ease}
+.head.scrolled{background:rgba(251,246,241,.9); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); box-shadow:0 1px 0 var(--line)}
+.head-inner{display:flex; align-items:center; justify-content:space-between; gap:18px; padding:16px 0}
+.brand{display:flex; align-items:center; gap:12px}
+.logo{font-family:var(--serif); font-style:italic; font-size:26px; letter-spacing:.12em; line-height:1}
+.logo small{display:block; font-family:var(--sans); font-style:normal; font-size:8.5px; letter-spacing:.34em; color:var(--muted); margin-top:4px}
+.head nav{display:flex; align-items:center; gap:26px}
+.head nav a{font-size:12.5px; letter-spacing:.12em; color:var(--ink2); position:relative; padding:4px 0}
+.head nav a::after{content:""; position:absolute; left:0; right:0; bottom:0; height:1px; background:var(--rose); transform:scaleX(0); transform-origin:left; transition:transform .25s ease}
+.head nav a:hover::after{transform:scaleX(1)}
+.head-actions{display:flex; align-items:center; gap:12px}
+.cart-btn{border:1px solid var(--line); background:transparent; border-radius:999px; padding:7px 14px; font-size:12px; display:inline-flex; align-items:center; gap:7px}
+.cart-btn:hover{border-color:var(--rose); color:var(--rose-deep)}
+#cartCount{display:inline-grid; place-items:center; min-width:18px; height:18px; border-radius:999px; background:var(--rose); color:#fff; font-size:10.5px; font-weight:700; padding:0 4px}
+.pill{display:inline-flex; align-items:center; justify-content:center; gap:8px; border:0; border-radius:999px; padding:13px 26px; font-size:13px; font-weight:600; letter-spacing:.06em; transition:transform .2s ease, box-shadow .2s ease, background .2s ease}
+.pill:hover{transform:translateY(-2px)}
+.pill-dark{background:var(--ink); color:#fdf6f4; box-shadow:0 16px 30px -18px rgba(58,36,48,.7)}
+.pill-rose{background:var(--rose); color:#fff; box-shadow:0 16px 30px -18px rgba(197,121,135,.8)}
+.pill-line{border:1px solid var(--line); background:transparent; color:var(--ink)}
+.pill-line:hover{border-color:var(--ink)}
+.pill-sm{padding:10px 18px; font-size:12px}
+
+/* hero */
+.hero{position:relative; padding:46px 0 70px; overflow:hidden}
+.hero::before{content:""; position:absolute; width:640px; height:640px; border-radius:50%; right:-160px; top:-180px; background:radial-gradient(circle, rgba(243,220,216,.9), rgba(243,220,216,0) 65%); pointer-events:none}
+.hero::after{content:""; position:absolute; width:420px; height:420px; border-radius:50%; left:-200px; bottom:-160px; background:radial-gradient(circle, rgba(201,164,92,.16), rgba(201,164,92,0) 65%); pointer-events:none}
+.hero-grid{position:relative; display:grid; grid-template-columns:1.04fr .96fr; gap:30px; align-items:center}
+.eyebrow{display:inline-flex; align-items:center; gap:10px; margin:0 0 20px; font-size:10.5px; font-weight:700; letter-spacing:.34em; color:var(--rose-deep)}
+.eyebrow::before{content:""; width:26px; height:1px; background:var(--rose)}
+.hero h1{font-family:var(--serif); font-weight:500; font-size:clamp(2.5rem,5.6vw,4.2rem); line-height:1.32; letter-spacing:.04em; margin:0 0 22px}
+.hero h1 em{font-style:normal; color:var(--rose); position:relative}
+.hero h1 em::after{content:""; position:absolute; left:0; right:0; bottom:6px; height:8px; background:rgba(201,164,92,.28); z-index:-1}
+.hero .lead{margin:0 0 30px; color:var(--ink2); font-size:14.5px; max-width:520px}
+.hero-cta{display:flex; flex-wrap:wrap; gap:12px; margin-bottom:38px}
+.hero-meta{display:flex; flex-wrap:wrap; gap:26px; padding-top:20px; border-top:1px solid var(--line); margin:0}
+.hero-meta div{display:flex; flex-direction:column; gap:2px}
+.hero-meta strong{font-family:var(--serif); font-size:26px; font-weight:500; color:var(--ink); line-height:1.1}
+.hero-meta span{font-size:10.5px; letter-spacing:.12em; color:var(--muted)}
+.hero-art{position:relative}
+.hero-art svg{width:100%; height:auto; filter:drop-shadow(0 30px 40px rgba(58,36,48,.16))}
+.float-slow{animation:floaty 6.5s ease-in-out infinite}
+.float-slower{animation:floaty 8.5s ease-in-out infinite reverse}
+@keyframes floaty{0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)}}
+.hero-note{position:absolute; right:2%; bottom:6%; background:rgba(255,253,251,.86); backdrop-filter:blur(8px); border:1px solid var(--line); border-radius:16px; padding:12px 18px; font-size:11.5px; letter-spacing:.06em; color:var(--ink2); box-shadow:var(--shadow)}
+.hero-note b{display:block; font-family:var(--serif); font-size:18px; font-weight:500; color:var(--ink); letter-spacing:.08em}
+
+/* marquee */
+.marquee{border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:#fffaf7; overflow:hidden; padding:14px 0}
+.marquee-track{display:flex; gap:40px; width:max-content; white-space:nowrap; font-family:var(--serif); font-size:14px; letter-spacing:.24em; color:var(--ink2); animation:marquee 36s linear infinite}
+.marquee-track i{color:var(--rose); font-style:normal}
+@keyframes marquee{from{transform:translateX(0)} to{transform:translateX(-50%)}}
+
+/* sections */
+.section{padding:96px 0; position:relative}
+.sec-head{max-width:680px; margin-bottom:44px}
+.sec-head.center{margin-inline:auto; text-align:center}
+.sec-head.center .eyebrow{justify-content:center}
+.sec-head h2{font-family:var(--serif); font-weight:500; font-size:clamp(1.7rem,3.4vw,2.6rem); line-height:1.4; letter-spacing:.04em; margin:0 0 14px}
+.sec-head h2 em{font-style:normal; color:var(--rose-deep)}
+.sec-head p{margin:0; color:var(--ink2); font-size:14px}
+.reveal{opacity:1}
+html.js .reveal{opacity:0; transform:translateY(22px); transition:opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); transition-delay:var(--d,0s)}
+html.js .reveal.in{opacity:1; transform:none}
+
+/* concept */
+.pillars{display:grid; grid-template-columns:repeat(3,1fr); gap:20px}
+.pillar{position:relative; background:var(--card); border:1px solid var(--line); border-radius:24px; padding:30px 28px 32px; overflow:hidden; transition:transform .25s ease, box-shadow .25s ease}
+.pillar:hover{transform:translateY(-6px); box-shadow:var(--shadow)}
+.pillar .icon{width:52px; height:52px; border-radius:50%; background:var(--rose-soft); display:grid; place-items:center; color:var(--rose-deep); margin-bottom:20px}
+.pillar .no{position:absolute; right:22px; top:22px; font-family:var(--serif); font-style:italic; font-size:34px; color:rgba(197,121,135,.28)}
+.pillar h3{font-family:var(--serif); font-weight:500; font-size:21px; margin:0 0 10px; letter-spacing:.04em}
+.pillar p{margin:0; color:var(--ink2); font-size:13.5px; line-height:1.95}
+
+/* skin check */
+.check{background:linear-gradient(180deg, #fbf6f1 0%, #f7ece6 100%)}
+.check-grid{display:grid; grid-template-columns:.9fr 1.1fr; gap:44px; align-items:center}
+.check-intro h2{font-family:var(--serif); font-weight:500; font-size:clamp(1.7rem,3.4vw,2.5rem); line-height:1.45; letter-spacing:.04em; margin:0 0 16px}
+.check-intro h2 em{font-style:normal; color:var(--rose-deep)}
+.check-intro p{color:var(--ink2); font-size:14px; margin:0 0 20px}
+.check-list{list-style:none; padding:0; margin:0; display:grid; gap:10px}
+.check-list li{position:relative; padding-left:22px; font-size:13.5px; color:var(--ink2)}
+.check-list li::before{content:""; position:absolute; left:0; top:.62em; width:7px; height:7px; border-radius:50%; background:var(--rose)}
+.quiz-card{background:var(--card); border:1px solid var(--line); border-radius:28px; padding:34px 32px 30px; box-shadow:var(--shadow); min-height:360px}
+.quiz-top{display:flex; align-items:center; gap:14px; margin-bottom:20px}
+.quiz-top .num{font-family:var(--serif); font-style:italic; font-size:26px; color:var(--rose-deep); line-height:1}
+.quiz-top .bar{flex:1; height:3px; background:rgba(58,36,48,.1); border-radius:99px; overflow:hidden}
+.quiz-top .bar i{display:block; height:100%; width:33%; background:var(--rose); transition:width .35s ease}
+.quiz-top .of{font-size:11px; letter-spacing:.14em; color:var(--muted)}
+.quiz-card h3{font-family:var(--serif); font-weight:500; font-size:21px; margin:0 0 18px; letter-spacing:.04em}
+.q-options{display:grid; gap:10px}
+.q-opt{display:flex; align-items:center; justify-content:space-between; gap:12px; text-align:left; background:#fff; border:1px solid var(--line); border-radius:16px; padding:14px 18px; transition:all .18s ease}
+.q-opt:hover{border-color:var(--rose); background:#fff8f6; transform:translateX(3px)}
+.q-opt b{display:block; font-size:14px; font-weight:600}
+.q-opt small{display:block; font-size:11.5px; color:var(--muted); margin-top:1px}
+.q-opt .go{color:var(--rose); font-size:16px; flex:0 0 auto}
+.q-result{text-align:left}
+.q-result .rtype{font-size:11px; letter-spacing:.28em; color:var(--rose-deep); font-weight:700}
+.q-result .rname{font-family:var(--serif); font-size:30px; font-weight:500; margin:2px 0 4px; letter-spacing:.06em}
+.q-result .rsub{font-size:12.5px; color:var(--muted); letter-spacing:.08em; margin:0 0 14px}
+.q-result p{font-size:13.5px; color:var(--ink2); margin:0 0 16px}
+.q-result h4{font-size:11.5px; letter-spacing:.16em; color:var(--rose-deep); margin:0 0 8px}
+.r-routine{list-style:none; padding:0; margin:0 0 16px; display:grid; gap:6px}
+.r-routine li{display:flex; gap:10px; font-size:13px; color:var(--ink2)}
+.r-routine li span{color:var(--rose-deep); font-family:var(--serif); font-style:italic}
+.r-products{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 18px; padding:0; list-style:none}
+.r-products li{font-size:12px; border:1px solid var(--line); border-radius:999px; padding:5px 12px; background:#fff}
+.q-result .btn-row{display:flex; flex-wrap:wrap; gap:10px}
+
+/* items */
+.tabs{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:26px}
+.tab{border:1px solid var(--line); background:transparent; border-radius:999px; padding:8px 18px; font-size:12.5px; letter-spacing:.06em; color:var(--ink2); transition:all .18s ease}
+.tab:hover{border-color:var(--rose); color:var(--rose-deep)}
+.tab.is-active{background:var(--ink); border-color:var(--ink); color:#fdf6f4}
+.items{display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:22px}
+.item{background:var(--card); border:1px solid var(--line); border-radius:24px; overflow:hidden; display:flex; flex-direction:column; transition:transform .25s ease, box-shadow .25s ease}
+.item:hover{transform:translateY(-6px); box-shadow:var(--shadow)}
+.item-art{position:relative; height:230px; display:grid; place-items:center; overflow:hidden}
+.item-art svg{width:64%; height:auto; filter:drop-shadow(0 18px 18px rgba(58,36,48,.18)); transition:transform .35s ease}
+.item:hover .item-art svg{transform:translateY(-6px) scale(1.04)}
+.item-tag{position:absolute; top:12px; left:12px; background:rgba(255,253,251,.9); border-radius:999px; font-size:9.5px; font-weight:700; letter-spacing:.14em; padding:4px 10px; color:var(--rose-deep)}
+.item-body{padding:18px 20px 20px; display:flex; flex-direction:column; flex:1}
+.item-cat{font-size:10px; letter-spacing:.2em; color:var(--muted)}
+.item h3{font-family:var(--serif); font-weight:500; font-size:19px; margin:2px 0 0; letter-spacing:.05em}
+.item .en{font-size:10px; letter-spacing:.22em; color:var(--rose-deep); margin-bottom:8px}
+.item p{font-size:12.5px; color:var(--ink2); margin:0 0 16px; flex:1; line-height:1.8}
+.item-foot{display:flex; align-items:center; justify-content:space-between; gap:10px}
+.price{font-family:var(--serif); font-size:18px; letter-spacing:.02em}
+.price small{font-family:var(--sans); font-size:10px; color:var(--muted); margin-left:4px}
+.add-btn{border:1px solid var(--ink); background:transparent; border-radius:999px; padding:8px 16px; font-size:11.5px; letter-spacing:.08em; transition:all .18s ease}
+.add-btn:hover{background:var(--ink); color:#fdf6f4}
+
+/* routine */
+.routine-grid{display:grid; grid-template-columns:340px 1fr; gap:50px; align-items:start}
+.routine-tabs{display:flex; gap:8px; margin-bottom:22px}
+.routine-tabs button{flex:1; border:1px solid var(--line); background:var(--card); border-radius:16px; padding:14px 10px; font-family:var(--serif); font-size:18px; letter-spacing:.1em; transition:all .2s ease}
+.routine-tabs button small{display:block; font-family:var(--sans); font-size:9.5px; letter-spacing:.2em; color:var(--muted); margin-top:2px}
+.routine-tabs button.is-active{background:var(--ink); border-color:var(--ink); color:#fdf6f4}
+.routine-tabs button.is-active small{color:rgba(253,246,244,.65)}
+.routine-quote{font-family:var(--serif); font-size:16px; line-height:1.9; color:var(--ink2); border-left:2px solid var(--rose); padding-left:16px}
+.steps{list-style:none; margin:0; padding:0; display:grid; gap:0}
+.steps li{display:flex; gap:18px; padding:18px 0; border-bottom:1px solid var(--line)}
+.steps li:first-child{border-top:1px solid var(--line)}
+.steps .s-no{font-family:var(--serif); font-style:italic; font-size:26px; color:var(--rose); line-height:1.2; flex:0 0 44px}
+.steps b{display:block; font-size:14.5px; letter-spacing:.04em}
+.steps small{display:block; font-size:12.5px; color:var(--ink2); margin-top:2px}
+.steps .s-time{margin-left:auto; font-size:11px; color:var(--muted); white-space:nowrap; padding-top:4px}
+
+/* voice */
+.voice{background:#fffaf7; border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+.voice-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px}
+.v-card{background:var(--card); border:1px solid var(--line); border-radius:24px; padding:26px 24px}
+.v-stars{color:var(--gold); letter-spacing:.2em; font-size:13px; margin-bottom:12px}
+.v-card p{font-family:var(--serif); font-size:15px; line-height:1.95; margin:0 0 16px; color:var(--ink)}
+.v-by{font-size:11.5px; color:var(--muted); letter-spacing:.06em}
+
+/* gift / newsletter */
+.gift{padding:80px 0}
+.gift-box{position:relative; overflow:hidden; display:grid; grid-template-columns:1.1fr .9fr; gap:30px; align-items:center; background:linear-gradient(120deg, #f6e1dd, #fbf3ee 55%, #f2e4d8); border-radius:32px; padding:46px 50px; border:1px solid rgba(197,121,135,.22)}
+.gift-box::before{content:""; position:absolute; width:360px; height:360px; border-radius:50%; right:-80px; top:-140px; background:radial-gradient(circle, rgba(197,121,135,.25), transparent 65%)}
+.gift h2{font-family:var(--serif); font-weight:500; font-size:clamp(1.5rem,2.8vw,2.1rem); line-height:1.45; margin:0 0 10px; letter-spacing:.05em}
+.gift p{color:var(--ink2); font-size:13.5px; margin:0 0 22px}
+.signup{display:flex; gap:8px; flex-wrap:wrap}
+.signup input{flex:1; min-width:200px; border:1px solid var(--line); background:#fffdfb; border-radius:999px; padding:13px 20px; font-family:inherit; font-size:13px; color:var(--ink); outline:0}
+.signup input:focus{border-color:var(--rose); box-shadow:0 0 0 3px rgba(197,121,135,.16)}
+.gift-note{font-size:11px; color:var(--muted); margin-top:10px}
+.gift-art{position:relative; text-align:center}
+.gift-art svg{width:min(100%, 330px); margin-inline:auto}
+.gift-price{font-family:var(--serif); font-size:30px; margin-top:6px; color:var(--ink)}
+.gift-price small{font-family:var(--sans); font-size:11px; color:var(--muted); letter-spacing:.1em; margin-left:6px}
+.gift-art .ribbon{position:absolute; top:6px; right:6%; background:var(--ink); color:#fdf6f4; font-size:10px; letter-spacing:.16em; padding:6px 12px; border-radius:999px}
+
+/* footer */
+.foot{background:var(--ink); color:#f4e9ea; padding:50px 0 26px}
+.foot-top{display:flex; justify-content:space-between; gap:30px; flex-wrap:wrap; padding-bottom:30px; border-bottom:1px solid rgba(255,255,255,.14)}
+.foot .logo{color:#fdf6f4}
+.foot .logo small{color:rgba(253,246,244,.55)}
+.foot-brand p{font-size:12px; color:rgba(253,246,244,.6); margin:14px 0 0; line-height:1.9}
+.foot-nav{display:flex; flex-wrap:wrap; gap:12px 22px; font-size:12px; align-items:flex-start}
+.foot-nav a{color:rgba(253,246,244,.75)}
+.foot-nav a:hover{color:#fff}
+.foot-bottom{display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; padding-top:18px; font-size:10.5px; color:rgba(253,246,244,.5)}
+
+/* toast */
+.toast{position:fixed; left:50%; bottom:26px; transform:translate(-50%, 20px); background:var(--ink); color:#fdf6f4; font-size:13px; padding:12px 22px; border-radius:999px; opacity:0; pointer-events:none; transition:all .3s ease; z-index:100; box-shadow:0 16px 34px -14px rgba(0,0,0,.5)}
+.toast.show{opacity:1; transform:translate(-50%, 0)}
+
+/* responsive */
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:1fr; gap:24px}
+  .hero-art{max-width:500px; margin:0 auto}
+  .check-grid{grid-template-columns:1fr; gap:28px}
+  .routine-grid{grid-template-columns:1fr; gap:26px}
+  .gift-box{grid-template-columns:1fr; padding:32px 26px}
+  .gift-art{order:-1}
+  .pillars{grid-template-columns:1fr}
+  .voice-grid{grid-template-columns:1fr}
+  .head nav{display:none}
+}
+@media (max-width:560px){
+  .wrap{width:min(100% - 30px, 1120px)}
+  .section{padding:66px 0}
+  .hero{padding:26px 0 46px}
+  .hero-meta{gap:18px}
+  .hero-meta strong{font-size:22px}
+  .items{grid-template-columns:1fr}
+  .quiz-card{padding:24px 18px 22px}
+  .gift-box{padding:28px 18px}
+  .foot-top{flex-direction:column}
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important}
+  html{scroll-behavior:auto}
+  html.js .reveal{opacity:1; transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="announce">冬のうるおいケア フェア開催中 — <b>12/31まで送料無料</b> ／ 初回ご購入の方にミニサイズプレゼント</div>
+
+<header class="head" id="head">
+  <div class="wrap head-inner">
+    <a class="brand" href="#top" aria-label="LUMEA トップ">
+      <span class="logo">LUMEA<small>SKINCARE</small></span>
+    </a>
+    <nav aria-label="メインナビゲーション">
+      <a href="#concept">CONCEPT</a>
+      <a href="#check">SKIN CHECK</a>
+      <a href="#items">ITEMS</a>
+      <a href="#routine">ROUTINE</a>
+      <a href="#voice">VOICE</a>
+    </nav>
+    <div class="head-actions">
+      <button type="button" class="cart-btn" id="cartBtn" aria-label="カート">BAG <span id="cartCount">0</span></button>
+      <a class="pill pill-dark pill-sm" href="#check">肌診断</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">SKINCARE BRAND — 2026 WINTER</p>
+        <h1>素肌に、<br><em>光</em>を纏う。</h1>
+        <p class="lead">植物のちからとサイエンスを、やわらかく。<br>肌の声に寄り添うスキンケアブランド <b>LUMEA</b>。</p>
+        <div class="hero-cta">
+          <a class="pill pill-rose" href="#check">3分でできる 肌質チェック</a>
+          <a class="pill pill-line" href="#items">アイテムを見る</a>
+        </div>
+        <div class="hero-meta">
+          <div><strong>93%</strong><span>植物由来成分</span></div>
+          <div><strong>7</strong><span>つの無添加</span></div>
+          <div><strong>無料</strong><span>送料（冬フェア中）</span></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 520 640" role="img" aria-label="LUMEA スキンケアのボトル">
+          <defs>
+            <radialGradient id="aura" cx="50%" cy="42%" r="58%">
+              <stop offset="0" stop-color="#f4d3cb"/><stop offset="1" stop-color="#fbf6f1" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="serum" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f7d9d2"/><stop offset=".55" stop-color="#e6a1ab"/><stop offset="1" stop-color="#b96a7c"/>
+            </linearGradient>
+            <linearGradient id="lotion" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fff4ef"/><stop offset="1" stop-color="#f1c9c4"/>
+            </linearGradient>
+            <linearGradient id="jar" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fff7f2"/><stop offset="1" stop-color="#e7c3be"/>
+            </linearGradient>
+            <linearGradient id="cap" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#6d4b57"/><stop offset="1" stop-color="#3a2430"/>
+            </linearGradient>
+            <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#a7b48f"/><stop offset="1" stop-color="#6f8a66"/>
+            </linearGradient>
+          </defs>
+          <circle cx="260" cy="310" r="270" fill="url(#aura)"/>
+          <circle cx="260" cy="310" r="196" fill="none" stroke="rgba(197,121,135,.25)" stroke-dasharray="2 8"/>
+          <circle cx="260" cy="310" r="246" fill="none" stroke="rgba(201,164,92,.22)" stroke-dasharray="1 12"/>
+
+          <!-- leaves behind -->
+          <g opacity=".9">
+            <path d="M330 300 C360 220 430 190 470 176 C462 220 430 292 350 322 Z" fill="url(#leaf)"/>
+            <path d="M350 322 C392 268 430 226 462 190" fill="none" stroke="#e9efe2" stroke-width="2" opacity=".7"/>
+            <path d="M120 360 C96 290 120 226 150 190 C186 236 184 306 150 356 Z" fill="url(#leaf)" opacity=".8"/>
+            <path d="M150 356 C144 302 146 246 150 200" fill="none" stroke="#e9efe2" stroke-width="2" opacity=".6"/>
+          </g>
+
+          <!-- small floating droplets -->
+          <g class="float-slower" fill="rgba(255,255,255,.55)" stroke="rgba(197,121,135,.35)">
+            <circle cx="96" cy="180" r="14"/>
+            <circle cx="450" cy="420" r="20"/>
+            <circle cx="410" cy="140" r="9"/>
+          </g>
+
+          <!-- lotion bottle left -->
+          <g>
+            <ellipse cx="150" cy="540" rx="60" ry="10" fill="#3a2430" opacity=".12"/>
+            <rect x="118" y="300" width="62" height="230" rx="18" fill="url(#lotion)" stroke="rgba(58,36,48,.08)"/>
+            <rect x="126" y="308" width="14" height="212" rx="7" fill="#fff" opacity=".5"/>
+            <rect x="140" y="268" width="18" height="40" rx="6" fill="url(#cap)"/>
+            <rect x="150" y="234" width="30" height="40" rx="8" fill="url(#cap)"/>
+            <rect x="126" y="384" width="46" height="66" rx="4" fill="#fffdfb" opacity=".92"/>
+            <text x="149" y="408" text-anchor="middle" font-family="serif" font-size="9" letter-spacing="2" fill="#3a2430" font-style="italic">LUMEA</text>
+            <text x="149" y="424" text-anchor="middle" font-size="5.5" letter-spacing="1" fill="#6e5660">HYDRO LOTION</text>
+          </g>
+
+          <!-- serum bottle center -->
+          <g class="float-slow">
+            <ellipse cx="292" cy="560" rx="110" ry="16" fill="#3a2430" opacity=".14"/>
+            <rect x="222" y="210" width="140" height="340" rx="36" fill="url(#serum)" stroke="rgba(58,36,48,.1)"/>
+            <rect x="236" y="224" width="28" height="312" rx="14" fill="#fff" opacity=".3"/>
+            <rect x="262" y="150" width="60" height="64" rx="10" fill="url(#cap)"/>
+            <rect x="272" y="108" width="40" height="50" rx="16" fill="url(#cap)"/>
+            <rect x="284" y="64" width="16" height="58" rx="8" fill="url(#cap)"/>
+            <rect x="238" y="348" width="108" height="150" rx="6" fill="#fffdfb" opacity=".95"/>
+            <text x="292" y="392" text-anchor="middle" font-family="serif" font-style="italic" font-size="22" letter-spacing="4" fill="#3a2430">LUMEA</text>
+            <text x="292" y="414" text-anchor="middle" font-size="8" letter-spacing="2.4" fill="#6e5660">GLOW SERUM</text>
+            <path d="M258 438 h68" stroke="rgba(58,36,48,.25)"/>
+            <text x="292" y="460" text-anchor="middle" font-size="7" letter-spacing="1.4" fill="#6e5660">うるおいと透明感の美容液</text>
+            <text x="292" y="486" text-anchor="middle" font-size="7" letter-spacing="1.4" fill="#6e5660">30mL / MADE IN JAPAN</text>
+          </g>
+
+          <!-- cream jar right -->
+          <g class="float-slower">
+            <ellipse cx="420" cy="566" rx="80" ry="13" fill="#3a2430" opacity=".12"/>
+            <rect x="356" y="474" width="128" height="86" rx="20" fill="url(#jar)" stroke="rgba(58,36,48,.1)"/>
+            <rect x="348" y="452" width="144" height="34" rx="12" fill="url(#cap)"/>
+            <rect x="362" y="460" width="60" height="6" rx="3" fill="#fff" opacity=".2"/>
+            <rect x="378" y="500" width="84" height="44" rx="4" fill="#fffdfb" opacity=".9"/>
+            <text x="420" y="520" text-anchor="middle" font-family="serif" font-style="italic" font-size="11" letter-spacing="2" fill="#3a2430">LUMEA</text>
+            <text x="420" y="534" text-anchor="middle" font-size="6" letter-spacing="1.4" fill="#6e5660">RICH CREAM</text>
+          </g>
+        </svg>
+        <div class="hero-note"><b>New</b>GLOW SERUM ／ 冬の透明感ケア</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>BOTANICAL × SCIENCE</span><i>✦</i>
+      <span>うるおいを、あきらめない。</span><i>✦</i>
+      <span>MADE IN JAPAN</span><i>✦</i>
+      <span>7 FREE</span><i>✦</i>
+      <span>NEW SEASON 2026</span><i>✦</i>
+      <span>BOTANICAL × SCIENCE</span><i>✦</i>
+      <span>うるおいを、あきらめない。</span><i>✦</i>
+      <span>MADE IN JAPAN</span><i>✦</i>
+      <span>7 FREE</span><i>✦</i>
+      <span>NEW SEASON 2026</span><i>✦</i>
+    </div>
+  </div>
+
+  <!-- CONCEPT -->
+  <section class="section" id="concept">
+    <div class="wrap">
+      <header class="sec-head center reveal">
+        <p class="eyebrow">CONCEPT</p>
+        <h2>うるおいを、<em>あきらめない。</em></h2>
+        <p>「なんだか調子がいい」を毎日に。<br>LUMEAは、植物のちからと確かなサイエンスで、肌本来の力を引き出します。</p>
+      </header>
+      <div class="pillars">
+        <article class="pillar reveal">
+          <span class="no">01</span>
+          <span class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3C7 7 5 11 5 14a7 7 0 0014 0c0-3-2-7-7-11z"/><path d="M12 8v11"/></svg></span>
+          <h3>植物のちから</h3>
+          <p>青森のりんご果実エキス、山椒、ドクダミなど、日本の植物から抽出したうるおい成分。「植物由来93%」にこだわりました。</p>
+        </article>
+        <article class="pillar reveal" style="--d:.08s">
+          <span class="no">02</span>
+          <span class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l2.2 6.8H21l-5.5 4 2.1 6.7L12 16.3l-5.6 4.2 2.1-6.7-5.5-4h6.8z"/></svg></span>
+          <h3>やさしさ</h3>
+          <p>パラベン・石油系界面活性剤など7つの成分を不使用。敏感肌の方にも使いやすい、低刺激の処方です。</p>
+        </article>
+        <article class="pillar reveal" style="--d:.16s">
+          <span class="no">03</span>
+          <span class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></span>
+          <h3>透明感</h3>
+          <p>ビタミンC誘導体とナイアシンアミドをバランスよく配合。肌のキメを整え、明るい印象へ導きます。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKIN CHECK -->
+  <section class="section check" id="check">
+    <div class="wrap check-grid">
+      <div class="check-intro reveal">
+        <p class="eyebrow">SKIN TYPE CHECK</p>
+        <h2>3つの質問で、<br><em>わたしの肌</em>がわかる。</h2>
+        <p>いまの肌の状態と、目指したい肌から、あなたに合うケアとアイテムをご提案します。所要時間は約3分。</p>
+        <ul class="check-list">
+          <li>乾燥・テカリ・ゆらぎ、なんとなくでOK</li>
+          <li>結果は4タイプから診断</li>
+          <li>おすすめのアイテムもわかります</li>
+        </ul>
+      </div>
+
+      <div class="quiz-card reveal" id="quizCard">
+        <div class="quiz-top">
+          <span class="num" id="qNo">01</span>
+          <span class="of" id="qOf">/ 03</span>
+          <span class="bar"><i id="qBar" style="width:33%"></i></span>
+        </div>
+        <div id="quizBody">
+          <h3 id="qTitle"></h3>
+          <div class="q-options" id="qOptions"></div>
+        </div>
+        <div class="q-result" id="quizResult" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ITEMS -->
+  <section class="section" id="items">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="eyebrow">LINEUP</p>
+        <h2>毎日の肌に、<em>寄り添う。</em></h2>
+        <p>洗う・うるおす・守る。シンプルな3ステップで、肌のキホンを。</p>
+      </header>
+      <div class="tabs reveal" id="tabs" role="tablist" aria-label="アイテムのカテゴリ"></div>
+      <div class="items" id="itemGrid"></div>
+    </div>
+  </section>
+
+  <!-- ROUTINE -->
+  <section class="section" id="routine" style="background:linear-gradient(180deg,#fbf6f1,#f7ece6)">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="eyebrow">ROUTINE</p>
+        <h2>朝と夜の、<em>ケアの儀式。</em></h2>
+        <p>手順はシンプル。使うほどに、肌が応えてくれる。</p>
+      </header>
+      <div class="routine-grid">
+        <div class="reveal">
+          <div class="routine-tabs" role="tablist" aria-label="朝夜の切り替え">
+            <button type="button" class="is-active" data-time="am" role="tab" aria-selected="true">朝<small>MORNING</small></button>
+            <button type="button" data-time="pm" role="tab" aria-selected="false">夜<small>NIGHT</small></button>
+          </div>
+          <p class="routine-quote" id="routineQuote"></p>
+        </div>
+        <ol class="steps reveal" id="steps" style="--d:.08s"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- VOICE -->
+  <section class="section voice" id="voice">
+    <div class="wrap">
+      <header class="sec-head center reveal">
+        <p class="eyebrow">VOICE</p>
+        <h2>使ってくれた人の、<em>声。</em></h2>
+      </header>
+      <div class="voice-grid">
+        <article class="v-card reveal">
+          <div class="v-stars" aria-label="星5つ">★★★★★</div>
+          <p>「乾燥が気になっていた時期に使い始めて、朝の肌がしっとり。化粧水のあとの美容液がお気に入りです。」</p>
+          <div class="v-by">30代・会社員 / 乾燥肌</div>
+        </article>
+        <article class="v-card reveal" style="--d:.08s">
+          <div class="v-stars" aria-label="星5つ">★★★★★</div>
+          <p>「敏感肌ですが、ヒリつかずに使えました。香りもやさしくて、夜のケアが楽しみに。」</p>
+          <div class="v-by">20代・接客業 / 敏感肌</div>
+        </article>
+        <article class="v-card reveal" style="--d:.16s">
+          <div class="v-stars" aria-label="星5つ">★★★★★</div>
+          <p>「テカリが気にならなくなりました。ベタつかないのに、ちゃんとうるおう。リピート決定です。」</p>
+          <div class="v-by">40代・経営者 / 脂性肌</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- GIFT -->
+  <section class="gift">
+    <div class="wrap">
+      <div class="gift-box reveal">
+        <div>
+          <p class="eyebrow">WINTER GIFT</p>
+          <h2>冬限定キットで、<br>うるおいのある冬を。</h2>
+          <p>人気の3アイテムを、冬限定のギフトボックスに。<br>数量限定・12/31まで送料無料。</p>
+          <form class="signup" id="signupForm" novalidate>
+            <input type="email" id="signupEmail" placeholder="メールアドレスで先行案内を受け取る" aria-label="メールアドレス" required>
+            <button type="submit" class="pill pill-dark pill-sm">登録する</button>
+          </form>
+          <p class="gift-note" id="signupNote">※デモページのため、実際には登録されません。</p>
+        </div>
+        <div class="gift-art" aria-hidden="true">
+          <span class="ribbon">LIMITED</span>
+          <svg viewBox="0 0 300 300" role="img" aria-label="冬限定キット">
+            <defs>
+              <linearGradient id="gg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fff6f1"/><stop offset="1" stop-color="#efcdc8"/>
+              </linearGradient>
+            </defs>
+            <circle cx="150" cy="160" r="120" fill="rgba(255,255,255,.55)"/>
+            <rect x="70" y="130" width="160" height="110" rx="18" fill="url(#gg)" stroke="rgba(58,36,48,.1)"/>
+            <rect x="70" y="130" width="160" height="36" rx="18" fill="#f3d8d4"/>
+            <rect x="140" y="130" width="20" height="110" fill="#c57987"/>
+            <rect x="120" y="160" width="60" height="14" rx="7" fill="#c57987"/>
+            <circle cx="150" cy="122" r="18" fill="#c57987"/>
+            <circle cx="150" cy="122" r="7" fill="#fff6f1" opacity=".7"/>
+            <text x="150" y="210" text-anchor="middle" font-family="serif" font-style="italic" font-size="18" letter-spacing="4" fill="#3a2430">LUMEA</text>
+            <text x="150" y="230" text-anchor="middle" font-size="7" letter-spacing="2" fill="#6e5660">WINTER CARE SET</text>
+          </svg>
+          <div class="gift-price">¥12,800 <small>税込</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot-top">
+        <div class="foot-brand">
+          <span class="logo">LUMEA<small>SKINCARE</small></span>
+          <p>素肌に、光を纏う。<br>植物のちからとサイエンスを、やわらかく。</p>
+        </div>
+        <nav class="foot-nav" aria-label="フッターナビゲーション">
+          <a href="#concept">コンセプト</a>
+          <a href="#check">肌質チェック</a>
+          <a href="#items">アイテム</a>
+          <a href="#routine">ルーティン</a>
+          <a href="#voice">お客様の声</a>
+          <a href="#top">トップへ</a>
+        </nav>
+      </div>
+      <div class="foot-bottom">
+        <span>© <span id="year"></span> LUMEA / DEMO site</span>
+        <span>本ページはデザインデモです。商品・口コミは架空のものです。</span>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  document.documentElement.classList.add('js');
+  var $ = function(s){ return document.querySelector(s); };
+  var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+  /* ---------- header scroll + reveal ---------- */
+  var head = $('#head');
+  window.addEventListener('scroll', function(){ head.classList.toggle('scrolled', window.scrollY > 10); }, { passive:true });
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold:.12, rootMargin:'0px 0px -40px 0px' });
+    $$('.reveal').forEach(function(el){ io.observe(el); });
+  } else { $$('.reveal').forEach(function(el){ el.classList.add('in'); }); }
+
+  /* ---------- product art ---------- */
+  function prodArt(kind, c1, c2){
+    var gid = 'pg' + Math.random().toString(36).slice(2, 8);
+    var defs = '<defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+c1+'"/><stop offset="1" stop-color="'+c2+'"/></linearGradient></defs>';
+    var body = '';
+    if (kind === 'serum'){
+      body = '<rect x="70" y="86" width="60" height="96" rx="16" fill="url(#'+gid+')"/><rect x="76" y="92" width="12" height="84" rx="6" fill="#fff" opacity=".3"/><rect x="86" y="56" width="28" height="38" rx="6" fill="#3a2430"/><rect x="92" y="30" width="16" height="30" rx="7" fill="#3a2430"/><rect x="76" y="118" width="48" height="46" rx="4" fill="#fffdfb" opacity=".92"/><text x="100" y="138" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="8" letter-spacing="2" fill="#3a2430">LUMEA</text><text x="100" y="152" text-anchor="middle" font-size="4.5" letter-spacing="1" fill="#6e5660">SERUM</text>';
+    } else if (kind === 'lotion' || kind === 'bottle'){
+      body = '<rect x="72" y="74" width="56" height="112" rx="16" fill="url(#'+gid+')"/><rect x="78" y="80" width="12" height="100" rx="6" fill="#fff" opacity=".35"/><rect x="86" y="44" width="28" height="34" rx="8" fill="#3a2430"/><rect x="92" y="24" width="16" height="26" rx="6" fill="#3a2430"/><rect x="78" y="112" width="44" height="48" rx="4" fill="#fffdfb" opacity=".92"/><text x="100" y="132" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="8" letter-spacing="2" fill="#3a2430">LUMEA</text><text x="100" y="146" text-anchor="middle" font-size="4.5" letter-spacing="1" fill="#6e5660">'+(kind==='lotion'?'LOTION':'MILK')+'</text>';
+    } else if (kind === 'oil'){
+      body = '<rect x="62" y="86" width="76" height="100" rx="18" fill="url(#'+gid+')"/><rect x="70" y="92" width="14" height="88" rx="7" fill="#fff" opacity=".3"/><rect x="88" y="58" width="24" height="34" rx="5" fill="#3a2430"/><rect x="86" y="42" width="28" height="16" rx="6" fill="#3a2430"/><rect x="108" y="46" width="22" height="8" rx="4" fill="#3a2430"/><rect x="72" y="120" width="56" height="48" rx="4" fill="#fffdfb" opacity=".92"/><text x="100" y="140" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="8" letter-spacing="2" fill="#3a2430">LUMEA</text><text x="100" y="154" text-anchor="middle" font-size="4.5" letter-spacing="1" fill="#6e5660">CLEAR OIL</text>';
+    } else if (kind === 'tube'){
+      body = '<rect x="76" y="42" width="48" height="124" rx="12" fill="url(#'+gid+')"/><rect x="82" y="48" width="10" height="112" rx="5" fill="#fff" opacity=".32"/><rect x="86" y="166" width="28" height="26" rx="6" fill="#3a2430"/><rect x="82" y="84" width="36" height="42" rx="4" fill="#fffdfb" opacity=".92"/><text x="100" y="102" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="7" letter-spacing="1.6" fill="#3a2430">LUMEA</text><text x="100" y="114" text-anchor="middle" font-size="4" letter-spacing="1" fill="#6e5660">SOFT FOAM</text>';
+    } else { /* jar */
+      body = '<rect x="60" y="110" width="80" height="64" rx="16" fill="url(#'+gid+')"/><rect x="54" y="86" width="92" height="28" rx="10" fill="#3a2430"/><rect x="60" y="92" width="36" height="5" rx="2.5" fill="#fff" opacity=".2"/><rect x="68" y="128" width="64" height="32" rx="4" fill="#fffdfb" opacity=".92"/><text x="100" y="143" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="8" letter-spacing="2" fill="#3a2430">LUMEA</text><text x="100" y="155" text-anchor="middle" font-size="4.2" letter-spacing="1" fill="#6e5660">CREAM</text>';
+    }
+    return '<svg viewBox="0 0 200 230" role="img" aria-label="商品">' + defs +
+      '<ellipse cx="100" cy="200" rx="54" ry="7" fill="#3a2430" opacity=".12"/>' + body + '</svg>';
+  }
+
+  /* ---------- products ---------- */
+  var PRODUCTS = [
+    {id:'p-oil', kind:'oil', cat:'クレンザー', jp:'クレンジングオイル', en:'CLEAR OIL', tag:'BEST SELLER', price:3520, desc:'メイクも毛穴の汚れも、するんとオフ。うるおいを残して洗い上げます。', c:['#f7dcc6','#e2a781']},
+    {id:'p-foam', kind:'tube', cat:'クレンザー', jp:'洗顔フォーム', en:'SOFT FOAM', tag:'', price:2420, desc:'ふわふわの泡でやさしく洗う。つっぱらない洗い上がり。', c:['#fbe9de','#ecc7b3']},
+    {id:'p-lotion', kind:'lotion', cat:'ローション', jp:'化粧水', en:'HYDRO LOTION', tag:'NEW', price:4180, desc:'うるおいで満たす、やさしい化粧水。べたつかないのに、しっとり。', c:['#f9dedd','#e0aeb7']},
+    {id:'p-serum', kind:'serum', cat:'セラム', jp:'美容液', en:'GLOW SERUM', tag:'BEST SELLER', price:5500, desc:'透明感とハリを、一滴から。肌のキメを整えます。', c:['#f0bcc2','#c57987']},
+    {id:'p-milk', kind:'bottle', cat:'ローション', jp:'乳液', en:'BALANCE MILK', tag:'', price:4400, desc:'うるおいを閉じ込める、なめらか乳液。', c:['#f8e6d8','#dfb79f']},
+    {id:'p-cream', kind:'jar', cat:'クリーム', jp:'クリーム', en:'RICH CREAM', tag:'', price:5280, desc:'濃密なうるおいで、朝までしっとり。', c:['#f4dcd6','#cf9a8e']}
+  ];
+  var CATS = ['すべて','クレンザー','ローション','セラム','クリーム'];
+  var curCat = 'すべて';
+
+  function yen(n){ return '¥' + n.toLocaleString('ja-JP'); }
+
+  function renderTabs(){
+    var box = $('#tabs'); box.innerHTML = '';
+    CATS.forEach(function(c){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'tab' + (c === curCat ? ' is-active' : ''); b.textContent = c;
+      b.setAttribute('role','tab'); b.setAttribute('aria-selected', c === curCat ? 'true' : 'false');
+      b.addEventListener('click', function(){ curCat = c; renderTabs(); renderItems(); });
+      box.appendChild(b);
+    });
+  }
+
+  function renderItems(){
+    var list = PRODUCTS.filter(function(p){ return curCat === 'すべて' || p.cat === curCat; });
+    $('#itemGrid').innerHTML = list.map(function(p){
+      return '<article class="item" data-id="' + p.id + '">' +
+        '<div class="item-art" style="background:linear-gradient(160deg,' + p.c[0] + '55,' + p.c[1] + '22)">' +
+          (p.tag ? '<span class="item-tag">' + p.tag + '</span>' : '') +
+          prodArt(p.kind, p.c[0], p.c[1]) +
+        '</div>' +
+        '<div class="item-body">' +
+          '<span class="item-cat">' + p.cat + '</span>' +
+          '<h3>' + p.jp + '</h3>' +
+          '<div class="en">' + p.en + '</div>' +
+          '<p>' + p.desc + '</p>' +
+          '<div class="item-foot">' +
+            '<span class="price">' + yen(p.price) + '<small>税込</small></span>' +
+            '<button type="button" class="add-btn" data-add="' + p.id + '">カートに追加</button>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+    }).join('');
+  }
+
+  /* ---------- cart ---------- */
+  var cartCount = 0;
+  function toast(msg){
+    var t = $('#toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toast._t); toast._t = setTimeout(function(){ t.classList.remove('show'); }, 2200);
+  }
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest('[data-add]');
+    if (!btn) return;
+    var p = PRODUCTS.filter(function(x){ return x.id === btn.getAttribute('data-add'); })[0];
+    if (!p) return;
+    cartCount++; $('#cartCount').textContent = cartCount;
+    toast(p.jp + ' をカートに追加しました');
+  });
+  $('#cartBtn').addEventListener('click', function(){ toast('カートには ' + cartCount + ' 点のアイテムがあります（デモ）'); });
+
+  /* ---------- skin type quiz ---------- */
+  var TYPES = {
+    dry: {name:'MOIST', sub:'うるおい肌', desc:'乾燥しやすい肌は、うるおいを溜め込む力とバリアをサポートするケアを。', routine:['うるおいを残す洗顔','化粧水を2回重ねづけ','美容液で満たす','クリームでフタをする'], products:['p-lotion','p-serum','p-cream']},
+    oily: {name:'BALANCE', sub:'バランス肌', desc:'テカりやすい肌は、うるおいを保ちながら余分な皮脂をコントロール。', routine:['オイルクレンジングで汚れをオフ','さっぱり化粧水','美容液は部分使い','軽めの乳液で保湿'], products:['p-oil','p-foam','p-lotion','p-milk']},
+    sensitive: {name:'CALM', sub:'ゆらぎ肌', desc:'赤みやヒリつきやすい肌には、やさしくシンプルなケアを。', routine:['ぬるま湯＋やさしい洗顔','低刺激の化粧水','美容液は少量から','クリームで保護'], products:['p-foam','p-lotion','p-cream']},
+    clear: {name:'CLARITY', sub:'透明感肌', desc:'くすみやハリ不足を感じる肌には、代謝と透明感をサポートするケアを。', routine:['クレンジングでリセット','化粧水で整える','ビタミンC美容液で透明感','乳液でうるおいキープ'], products:['p-oil','p-lotion','p-serum','p-milk']}
+  };
+  var QUIZ = [
+    { q:'いま、いちばん気になる肌の悩みは？', opts:[
+      {t:'乾燥・カサつき', d:'冬になると粉をふく', type:'dry'},
+      {t:'テカり・ベタつき', d:'お昼にはTゾーンがテカテカ', type:'oily'},
+      {t:'赤み・ヒリつき', d:'化粧品でかぶれやすい', type:'sensitive'},
+      {t:'くすみ・ハリ不足', d:'顔色が暗く見えがち', type:'clear'}
+    ]},
+    { q:'肌を触ったときの印象は？', opts:[
+      {t:'カサカサ・ごわつく', d:'うるおいが足りない', type:'dry'},
+      {t:'ベタベタ・テカる', d:'皮脂が気になる', type:'oily'},
+      {t:'ムラがある・ゆらぎやすい', d:'調子に波がある', type:'sensitive'},
+      {t:'ハリがない・くすんで見える', d:'ツヤが欲しい', type:'clear'}
+    ]},
+    { q:'目指したい肌は？', opts:[
+      {t:'うるおいのある、やわらかい肌', d:'しっとり、もっちり', type:'dry'},
+      {t:'さらっとした、キメの整った肌', d:'ベタつかない', type:'oily'},
+      {t:'落ち着いた、しなやかな肌', d:'つよく、やさしい', type:'sensitive'},
+      {t:'透明感のある、輝く肌', d:'つやつや、明るい', type:'clear'}
+    ]}
+  ];
+  var qi = 0, scores = {dry:0, oily:0, sensitive:0, clear:0};
+
+  function renderQ(){
+    var q = QUIZ[qi];
+    $('#qNo').textContent = '0' + (qi + 1);
+    $('#qOf').textContent = '/ 0' + QUIZ.length;
+    $('#qBar').style.width = (((qi + 1) / QUIZ.length) * 100) + '%';
+    $('#qTitle').textContent = q.q;
+    var box = $('#qOptions'); box.innerHTML = '';
+    q.opts.forEach(function(o){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'q-opt';
+      b.innerHTML = '<span><b></b><small></small></span><span class="go" aria-hidden="true">→</span>';
+      b.querySelector('b').textContent = o.t;
+      b.querySelector('small').textContent = o.d;
+      b.addEventListener('click', function(){
+        scores[o.type]++;
+        qi++;
+        if (qi >= QUIZ.length) showResult(); else renderQ();
+      });
+      box.appendChild(b);
+    });
+  }
+
+  function showResult(){
+    var type = Object.keys(scores).sort(function(a,b){ return scores[b] - scores[a]; })[0];
+    var t = TYPES[type];
+    var prods = t.products.map(function(id){ return PRODUCTS.filter(function(p){ return p.id === id; })[0]; }).filter(Boolean);
+    var res = $('#quizResult');
+    res.innerHTML = '<p class="rtype">YOUR SKIN TYPE</p>' +
+      '<p class="rname">' + t.name + '</p>' +
+      '<p class="rsub">' + t.sub + '</p>' +
+      '<p>' + t.desc + '</p>' +
+      '<h4>おすすめのケアルーティン</h4>' +
+      '<ol class="r-routine">' + t.routine.map(function(r, i){ return '<li><span>0' + (i + 1) + '</span>' + r + '</li>'; }).join('') + '</ol>' +
+      '<h4>おすすめアイテム</h4>' +
+      '<ul class="r-products">' + prods.map(function(p){ return '<li>' + p.jp + '</li>'; }).join('') + '</ul>' +
+      '<div class="btn-row"><a class="pill pill-dark pill-sm" href="#items">アイテムを見る</a>' +
+      '<button type="button" class="pill pill-line pill-sm" id="redoBtn">もう一度診断する</button></div>';
+    $('#quizBody').hidden = true;
+    res.hidden = false;
+    $('#qNo').textContent = '✓';
+    $('#qBar').style.width = '100%';
+    $('#redoBtn').addEventListener('click', function(){
+      qi = 0; scores = {dry:0, oily:0, sensitive:0, clear:0};
+      res.hidden = true; $('#quizBody').hidden = false; renderQ();
+    });
+  }
+
+  /* ---------- routine tabs ---------- */
+  var ROUTINE = {
+    am: {
+      quote:'「朝は、うるおいのベースをつくる時間。日やけ止めまで忘れずに。」',
+      steps:[
+        ['洗顔フォームでやさしく洗う','ぬるま湯で、泡で包み込むように。','01'],
+        ['化粧水でうるおいを補う','手のひらでやさしく押し込む。','02'],
+        ['美容液で集中ケア','1〜2滴を顔全体になじませる。','03'],
+        ['乳液・クリームでフタをする','乾燥が気になる日はクリームを重ねて。','04'],
+        ['日やけ止めで守る','春夏秋冬、毎日欠かさずに。','05']
+      ]
+    },
+    pm: {
+      quote:'「夜は、一日の汚れを落として、肌を労る時間。」',
+      steps:[
+        ['クレンジングオイルでオフ','乾いた手でやさしくメイクとなじませる。','01'],
+        ['洗顔フォームでダブル洗顔','泡でやさしく、こすらずに。','02'],
+        ['化粧水でたっぷりうるおす','コットンでもお手にでも。','03'],
+        ['美容液で集中ケア','肌のキメを整える。','04'],
+        ['クリームでしっかり保湿','朝までうるおいを閉じ込める。','05']
+      ]
+    }
+  };
+  function renderRoutine(time){
+    var r = ROUTINE[time];
+    $('#routineQuote').textContent = r.quote;
+    $('#steps').innerHTML = r.steps.map(function(s){
+      return '<li><span class="s-no">' + s[2] + '</span><div><b>' + s[0] + '</b><small>' + s[1] + '</small></div><span class="s-time">STEP ' + s[2] + '</span></li>';
+    }).join('');
+    $$('.routine-tabs button').forEach(function(b){
+      var on = b.getAttribute('data-time') === time;
+      b.classList.toggle('is-active', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+  $$('.routine-tabs button').forEach(function(b){
+    b.addEventListener('click', function(){ renderRoutine(b.getAttribute('data-time')); });
+  });
+
+  /* ---------- signup ---------- */
+  $('#signupForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = $('#signupEmail').value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { toast('メールアドレスの形式が正しくないようです'); return; }
+    $('#signupNote').textContent = 'ご登録ありがとうございます（デモのため実際には登録されません）';
+    $('#signupEmail').value = '';
+    toast('先行案内に登録しました（デモ）');
+  });
+
+  $('#year').textContent = new Date().getFullYear();
+  renderTabs(); renderItems(); renderQ(); renderRoutine('am');
+})();
+</script>
+</body>
+</html>
